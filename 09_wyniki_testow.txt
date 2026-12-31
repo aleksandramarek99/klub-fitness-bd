@@ -1,0 +1,124 @@
+==========================================
+TESTY BAZY DANYCH KLUB FITNESS
+==========================================
+[OK] P01 - Dodanie dwoch klientow i generowanie IDENTITY
+[OK] P02 - Poprawne powiazanie FK sal z lokalem
+[OK] P03 - Zlozony PK i dwa warianty jednej kategorii
+[OK] P04 - UNIQUE dopuszcza wiele wartosci NULL
+[OK] P05 - Rabat 100 procent na zajecia
+[OK] P06 - Rabat 20 procent i czesciowa wplata
+[OK] P07 - Doplata i aktywacja karnetu
+[OK] P08 - Dwie oddzielne wplaty
+[OK] P09 - Zakup biletu bez rejestracji
+[OK] P10 - Wykorzystanie biletu jednorazowego
+[OK] P11 - Rejestracja zakonczenia wizyty
+[OK] P12 - Poprawne wypozyczenie sprzetu
+[OK] P13 - Utworzenie trzech poprawnych terminow
+[OK] P14 - Rezerwacja z rabatem 100 procent
+[OK] P15 - Potwierdzenie zajec grupowych
+[OK] P16 - Oczekujacy trening personalny
+[OK] P17 - Potwierdzenie treningu przez trenera
+[OK] P18 - Przydzielenie planu z cwiczeniem
+--- PK, FK, UNIQUE, NOT NULL ---
+[OK] N01 Duplikat klucza glownego | ORA-00001
+[OK] N02 Duplikat zlozonego PK | ORA-00001
+[OK] N03 Nieistniejacy lokal | ORA-02291
+[OK] N04 Usuniecie lokalu z zaleznymi rekordami | ORA-02292
+[OK] N05 Duplikat kodu rabatowego | ORA-00001
+[OK] N06 NULL w wymaganym imieniu | ORA-01400
+[OK] N07 Aktualizacja telefonu na NULL | ORA-01407
+--- CHECK: CENY I RABATY ---
+[OK] N08 Zerowa cena wariantu | ORA-02290
+[OK] N09 Ujemna kwota platnosci | ORA-02290
+[OK] N10 Ujemna cena zajec | ORA-02290
+[OK] N11 Rabat 100 procent na karnet | ORA-02290
+[OK] N12 Rabat powyzej 100 procent | ORA-02290
+[OK] N13 Zerowy rabat | ORA-02290
+--- CHECK: LIMITY ---
+[OK] N14 Zerowy okres waznosci | ORA-02290
+[OK] N15 Zerowy limit wejsc | ORA-02290
+[OK] N16 Zerowa pojemnosc sali | ORA-02290
+[OK] N17 Zerowy limit uczestnikow | ORA-02290
+--- CHECK: DATY ---
+[OK] N18 Nieprawidlowe daty karnetu | ORA-02290
+[OK] N19 Nieprawidlowe daty promocji | ORA-02290
+[OK] N20 Zerowy czas trwania zajec | ORA-02290
+[OK] N21 Wyjscie przed wejsciem | ORA-02290
+[OK] N22 Zwrot przed wypozyczeniem | ORA-02290
+--- CHECK: STATUSY I ROLE ---
+[OK] N23 Niedozwolony status klienta | ORA-02290
+[OK] N24 Niedozwolona rola pracownika | ORA-02290
+[OK] N25 Niedozwolony rodzaj produktu | ORA-02290
+[OK] N26 Niedozwolony rodzaj zajec | ORA-02290
+[OK] N27 Niedozwolony status zajec | ORA-02290
+[OK] N28 Niedozwolony status produktu | ORA-02290
+[OK] N29 Niedozwolony status platnosci | ORA-02290
+[OK] N30 Niedozwolony status rezerwacji | ORA-02290
+[OK] N31 Niedozwolony status publikacji | ORA-02290
+[OK] N32 Aktywne wypozyczenie z data zwrotu | ORA-02290
+[OK] N33 Zakonczone wypozyczenie bez daty zwrotu | ORA-02290
+[OK] N34 Ujemna liczba wyswietlen | ORA-02290
+--- WYZWALACZE ---
+[OK] N35 Bilet z limitem pieciu wejsc | ORA-20001
+[OK] N36 Zmiana limitu sprzedanego wariantu | ORA-20004
+[OK] N37 Zmiana limitu sprzedanego wariantu na NULL | ORA-20004
+[OK] N38 Karnet bez klienta | ORA-20005
+[OK] N39 Promocja przypisana do biletu | ORA-20006
+[OK] N40 Recepcjonista jako trener | ORA-20014
+[OK] N41 Przekroczenie pojemnosci sali | ORA-20015
+[OK] N42 Dwie osoby na treningu personalnym | ORA-20016
+[OK] N43 Zmniejszenie pojemnosci sali | ORA-20018
+[OK] N44 Zmiana roli prowadzacego | ORA-20025
+[OK] N45 Trener jako autor publikacji | ORA-20023
+[OK] N46 Zmiana pierwotnej kwoty platnosci | ORA-20032
+[OK] N47 Zmiana historycznej ceny zakupu na zero | ORA-20011
+[OK] N48 Zmiana rodzaju zajec na personalne | ORA-20019
+[OK] N49 - Zmiana kategorii karnetu na bilet -20013
+--- ZAKUPY I PLATNOSCI ---
+[OK] N50 Zakup karnetu bez klienta | ORA-20101
+[OK] N51 Niepelna platnosc za bilet | ORA-20111
+[OK] N52 Nieprawidlowy kod rabatowy | ORA-20106
+[OK] N53 Promocja na zajecia przy zakupie karnetu | ORA-20105
+[OK] N54 Nadplata podczas zakupu | ORA-20110
+[OK] N55 Doplata do calkowicie oplaconego karnetu | ORA-20204
+[OK] N56 Zwrot przekraczajacy kwote wplaty | ORA-20207
+[OK] N57 Zastosowanie wygaslej promocji | ORA-20108
+--- WEJSCIA I WYPOZYCZENIA ---
+[OK] N58 Ponowne wykorzystanie biletu | ORA-20211
+[OK] N59 Ponowne zakonczenie wizyty | ORA-20215
+[OK] N60 Podwojne wypozyczenie sprzetu | ORA-20218
+[OK] N61 Wypozyczenie uszkodzonego sprzetu | ORA-20217
+--- HARMONOGRAM I REZERWACJE ---
+[OK] N62 Kolizja terminow sali | ORA-20235
+[OK] N63 Kolizja terminow trenera | ORA-20236
+[OK] N64 Powtorna rezerwacja klienta | ORA-20245
+[OK] N65 Rezerwacja przy braku miejsc | ORA-20246
+[OK] N66 Niezgodnosc pierwotnego terminu | ORA-20244
+--- PROMOCJE I PLANY ---
+[OK] N67 Nieistniejacy typ zajec w promocji | ORA-20029
+[OK] N68 Brak jawnego zakresu promocji | ORA-20222
+[OK] N69 Recepcjonista jako autor planu | ORA-20020
+[OK] N70 Przydzielenie pustego planu | ORA-20021
+[OK] N71 Usuniecie ostatniego cwiczenia | ORA-20031
+[OK] N72 Usuniecie ostatniego typu objętego promocja | ORA-20030
+[OK] N73 Zmiana zakresu wykorzystanej promocji | ORA-20028
+[OK] N74 Zmiana anonimowego biletu na karnet | ORA-20013
+--- OPERACJE TRANSAKCYJNE ---
+[OK] P19 - Jednoczesna zmiana statusu i daty zwrotu
+[OK] P20 - Ponowny zapis bez duplikatu rezerwacji
+[OK] P21 - Przeniesienie zajec z zachowaniem rezerwacji
+[OK] P22 - Anulowanie zajec i powiazanej rezerwacji
+[OK] P23 - Czesciowy zwrot i zachowanie pierwotnej kwoty
+[OK] P24 - Ponowna aktywacja po uregulowaniu salda
+[OK] N75 - Brak metody platnosci -1400
+[OK] P25 - Wycofanie zakupu po bledzie zapisu platnosci
+[OK] P26 - Poprawne dzialanie SAVEPOINT i ROLLBACK
+==========================================
+PODSUMOWANIE TESTOW
+==========================================
+Testy zakonczone poprawnie: 101
+Testy zakonczone bledem: 0
+Liczba wszystkich testow: 101
+Dane testowe zostaly wycofane.
+==========================================
+WSZYSTKIE TESTY AUTOMATYCZNE ZALICZONE.
